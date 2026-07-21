@@ -1,0 +1,145 @@
+@import "tailwindcss";
+
+/* JobFlow Design System v1.0 — see agents-rules/Design.md */
+
+:root {
+  /* Primary (Teal) — JobFlow brand */
+  --primary-700: #14856e;
+  --primary-400: #2dd4bf;
+  --primary-300: #5eead4;
+  --primary-200: #99f6e4;
+  --primary-100: #ccfbf1;
+
+  /* Dashboard accents (layout mock / Hiring Pipeline charts) */
+  --coral-600: #ff8b7e;
+  --coral-500: #ff9d92;
+  --coral-100: #ffe8e4;
+  --tan-500: #e9d8b4;
+  --tan-400: #f0e4c9;
+  --tan-100: #f7f1e4;
+
+  /* Neutral (Slate) */
+  --neutral-900: #0f172a;
+  --neutral-800: #1e293b;
+  --neutral-700: #334155;
+  --neutral-600: #475569;
+  --neutral-500: #64748b;
+  --neutral-400: #94a3b8;
+  --neutral-300: #cbd5e1;
+  --neutral-200: #e2e8f0;
+  --neutral-100: #f1f5f9;
+  --neutral-50: #f8fafc;
+
+  /* Semantic */
+  --success: #22c55e;
+  --info: #3b82f6;
+  --warning: #f59e0b;
+  --error: #ef4444;
+  --purple: #8b5cf6;
+  --pink: #ec4899;
+
+  /* Surfaces */
+  --background: #f4f7f6;
+  --foreground: #0f172a;
+  --surface: #ffffff;
+  --border: #e2e8f0;
+  --ring: #14856e;
+  --sidebar: #ffffff;
+  --header: #ffffff;
+
+  /* Elevation */
+  --shadow-1: 0px 1px 2px rgba(16, 24, 40, 0.04);
+  --shadow-2: 0px 4px 8px rgba(16, 24, 40, 0.06);
+  --shadow-3: 0px 12px 24px rgba(16, 24, 40, 0.08);
+  --shadow-4: 0px 20px 40px rgba(16, 24, 40, 0.1);
+}
+
+@theme inline {
+  --color-white: #ffffff;
+  --color-black: #000000;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-border: var(--border);
+  --color-ring: var(--ring);
+
+  --color-primary-700: var(--primary-700);
+  --color-primary-400: var(--primary-400);
+  --color-primary-300: var(--primary-300);
+  --color-primary-200: var(--primary-200);
+  --color-primary-100: var(--primary-100);
+  --color-primary: var(--primary-700);
+
+  --color-coral-600: var(--coral-600);
+  --color-coral-500: var(--coral-500);
+  --color-coral-100: var(--coral-100);
+  --color-coral: var(--coral-600);
+  --color-tan-500: var(--tan-500);
+  --color-tan-400: var(--tan-400);
+  --color-tan-100: var(--tan-100);
+  --color-tan: var(--tan-500);
+
+  --color-neutral-900: var(--neutral-900);
+  --color-neutral-800: var(--neutral-800);
+  --color-neutral-700: var(--neutral-700);
+  --color-neutral-600: var(--neutral-600);
+  --color-neutral-500: var(--neutral-500);
+  --color-neutral-400: var(--neutral-400);
+  --color-neutral-300: var(--neutral-300);
+  --color-neutral-200: var(--neutral-200);
+  --color-neutral-100: var(--neutral-100);
+  --color-neutral-50: var(--neutral-50);
+
+  --color-success: var(--success);
+  --color-info: var(--info);
+  --color-warning: var(--warning);
+  --color-error: var(--error);
+  --color-purple: var(--purple);
+  --color-pink: var(--pink);
+
+  --color-sidebar: var(--sidebar);
+  --color-header: var(--header);
+
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+
+  --shadow-level-1: var(--shadow-1);
+  --shadow-level-2: var(--shadow-2);
+  --shadow-level-3: var(--shadow-3);
+  --shadow-level-4: var(--shadow-4);
+
+  /* Type scale (Design.md) */
+  --text-display: 32px;
+  --text-display--line-height: 40px;
+  --text-h1: 24px;
+  --text-h1--line-height: 32px;
+  --text-h2: 20px;
+  --text-h2--line-height: 28px;
+  --text-h3: 16px;
+  --text-h3--line-height: 24px;
+  --text-body-lg: 14px;
+  --text-body-lg--line-height: 22px;
+  --text-body: 13px;
+  --text-body--line-height: 20px;
+  --text-small: 12px;
+  --text-small--line-height: 16px;
+  --text-xsmall: 11px;
+  --text-xsmall--line-height: 14px;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-size: var(--text-body);
+  line-height: var(--text-body--line-height);
+  font-weight: 400;
+}
+
+button:not(:disabled),
+[type='button']:not(:disabled),
+[type='submit']:not(:disabled),
+[type='reset']:not(:disabled),
+[role='button']:not([aria-disabled='true']) {
+  cursor: pointer;
+}
