@@ -1,5 +1,7 @@
 # JobFlow
 
+![JobFlow landing page](https://res.cloudinary.com/dcsmzfbrd/image/upload/v1784700291/personal-projects/job-flow_n1yrdw.png)
+
 **JobFlow** is a full-stack **personal job application tracking** workspace (ATS-style). Track applications through a customizable pipeline, manage companies and contacts, schedule interviews and tasks, store resumes and cover letters, and review live analytics — all in one signed-in workspace.
 
 **Tagline:** An intelligent workspace for managing and analyzing your job search.
