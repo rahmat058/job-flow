@@ -1,8 +1,10 @@
+import { isPrismaAccelerateEnabled } from '@/lib/prisma'
+
 /**
  * Prisma Accelerate `cacheStrategy` presets.
  *
- * `DATABASE_ACCELERATE_URL` + `withAccelerate()` only enable pooling + the cache API.
- * Queries stay uncached (0% utilization) until you pass `cacheStrategy` on reads.
+ * Only applied when `PRISMA_USE_ACCELERATE=1` (see `lib/prisma.ts`).
+ * Direct TCP runs ignore these so queries stay compatible without Accelerate.
  *
  * Use on **read** queries that are hit often. Skip for auth, writes, and ownership checks.
  * Spread via `accelerateArgs(...)` so TypeScript keeps Prisma `include` inference.
@@ -18,5 +20,6 @@ type AccelerateCacheStrategy = { ttl: number; swr?: number; tags?: string[] }
 
 /** Merge Accelerate cacheStrategy into Prisma query args without breaking typings. */
 export function accelerateArgs<T extends object>(args: T, cacheStrategy: AccelerateCacheStrategy): T {
+  if (!isPrismaAccelerateEnabled()) return args
   return { ...args, cacheStrategy } as T
 }

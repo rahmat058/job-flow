@@ -58,6 +58,7 @@ Track what is done and what is in progress. Update this file once coding starts 
 - 2026-07-16 — Ownership model locked: personal ATS per `userId` (not job board / employer tenant); landing copy + guest draft stash clarify Track ≠ Apply-to-employer
 - 2026-07-17 — Global `not-found`, `error`, and `global-error` pages with JobFlow status-screen UI (teal brand, calm CTAs)
 - 2026-07-17 — README + ARCHITECTURE.MD refreshed for ownership model, hero list search, status pages, filter toolbar, callbackUrl behavior
+- 2026-07-22 — Fixed login P6006 for Prisma 7.9: runtime defaults to direct `DATABASE_URL` + `@prisma/adapter-pg`; Accelerate is opt-in via `PRISMA_USE_ACCELERATE=1`
 
 ---
 
@@ -65,13 +66,14 @@ Track what is done and what is in progress. Update this file once coding starts 
 
 - File: —
 - Branch: —
-- Task: Phase 1–2 complete; docs aligned to latest UX — Phase 3 deferred
+- Task: Phase 1–2 complete; Prisma direct TCP default — Phase 3 deferred
 - Blocker: —
 
 ---
 
 ## Decisions
 
+- **Prisma pin:** Prefer latest `@prisma/client` / `prisma`. Runtime defaults to direct `DATABASE_URL` via `@prisma/adapter-pg` because Accelerate often returns P6006 on brand-new Prisma releases. Set `PRISMA_USE_ACCELERATE=1` only when Accelerate supports the installed client version.
 - Product name: **JobFlow** (tagline: intelligent workspace for managing and analyzing your job search). Alternatives discarded for v1 branding.
 - Delivery order: Phase 1 tracking MVP → Phase 2 productivity/analytics → Phase 3 AI on structured data
 - Folder layout: root `app/`, `lib/`, `components/`, `proxy.ts` — not `src/`

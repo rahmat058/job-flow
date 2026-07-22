@@ -89,14 +89,15 @@ Marketing hero / sample “Track this role”
 
 | Env                       | Used by                                    | Purpose                                      |
 | ------------------------- | ------------------------------------------ | -------------------------------------------- |
-| `DATABASE_URL`            | `prisma.config.ts` (CLI migrate/push/seed) | Direct TCP `postgres://…`                    |
-| `DATABASE_ACCELERATE_URL` | `lib/prisma.ts` (runtime)                  | `prisma+postgres://…` pool + `cacheStrategy` |
+| `DATABASE_URL`            | `prisma.config.ts` + **default runtime** (`lib/prisma.ts` via `@prisma/adapter-pg`) | Direct TCP `postgres://…`                    |
+| `DATABASE_ACCELERATE_URL` | `lib/prisma.ts` when `PRISMA_USE_ACCELERATE=1` | `prisma+postgres://…` pool + `cacheStrategy` |
 
 - Generator: `prisma-client` → `app/generated/prisma`
-- Runtime: `new PrismaClient({ accelerateUrl }).$extends(withAccelerate())`
-- Read caches: `lib/api/accelerate-cache.ts` via `accelerateArgs(...)`
+- Runtime default: `new PrismaClient({ adapter: new PrismaPg({ connectionString }) })` — works with latest Prisma
+- Accelerate (optional): `new PrismaClient({ accelerateUrl }).$extends(withAccelerate())` — only when Accelerate supports the installed client (otherwise P6006)
+- Read caches: `lib/api/accelerate-cache.ts` via `accelerateArgs(...)` (no-ops unless Accelerate is enabled)
 - Skip Accelerate cache for auth, writes, realtime notifications
-
+- Prisma Postgres (`*.db.prisma.io`): adapter passes `ssl: { rejectUnauthorized: false }` for Node `pg` TLS
 ---
 
 ## proxy.ts (auth + API)

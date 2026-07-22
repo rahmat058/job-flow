@@ -1,12 +1,13 @@
 import 'dotenv/config'
 import bcrypt from 'bcryptjs'
-import { PrismaClient } from '../app/generated/prisma/client'
 import type {
   ApplicationPriority,
   EmploymentType,
+  PrismaClient,
   RemotePreference,
   RemoteType,
 } from '../app/generated/prisma/client'
+import { createJobFlowPrismaClient } from '../lib/prisma'
 import { DEFAULT_JOB_SOURCES, DEFAULT_STAGES } from '../lib/onboarding/defaults'
 import { BULK_SEED_COUNT, repairBrokenCompanyLogos, seedBulkDemoData } from './seed-bulk'
 import {
@@ -20,7 +21,8 @@ import {
 import { verifySeedCoverage } from './seed/verify'
 
 /**
- * Seed uses Accelerate URL at runtime (same as `lib/prisma.ts`).
+ * Seed uses the same client factory as the app (`lib/prisma.ts`):
+ * direct `DATABASE_URL` by default, or Accelerate when `PRISMA_USE_ACCELERATE=1`.
  * Prefer `pnpm db:push` / migrate before seeding.
  *
  * Demo login: demo@jobflow.dev / JobFlowDemo1!
@@ -65,12 +67,7 @@ async function seedSkills(prisma: PrismaClient) {
 }
 
 async function main() {
-  const accelerateUrl = process.env.DATABASE_ACCELERATE_URL
-  if (!accelerateUrl) {
-    throw new Error('DATABASE_ACCELERATE_URL is required for seed')
-  }
-
-  const prisma = new PrismaClient({ accelerateUrl })
+  const prisma = createJobFlowPrismaClient()
 
   console.info('JobFlow seed: full-schema demo rows (every model ≥ 1)…')
 
