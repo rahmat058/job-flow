@@ -36,9 +36,10 @@ function createDirectAdapter(connectionString: string) {
 }
 
 export function createJobFlowPrismaClient(): PrismaClient {
-  if (isPrismaAccelerateEnabled()) {
+  const accelerateUrl = process.env.DATABASE_ACCELERATE_URL
+  if (process.env.PRISMA_USE_ACCELERATE === '1' && accelerateUrl) {
     return new PrismaClient({
-      accelerateUrl: process.env.DATABASE_ACCELERATE_URL,
+      accelerateUrl,
     }).$extends(withAccelerate()) as unknown as PrismaClient
   }
 
